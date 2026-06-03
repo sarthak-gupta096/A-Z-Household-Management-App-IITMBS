@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body{
+            background-color: rgb(208, 199, 189);
+        }
+    </style>
+</head>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+
+    {% for category,message in messages %}
+      <div class="alert alert-{{category}}" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+    
+  {% endif %}
+{% endwith %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="background-color: #e3f2fd;"  > &nbsp;&nbsp;
+    <img src="/static/businessman.png" alt="" style="height: 28px;">&nbsp;&nbsp;
+        <a class="navbar-brand mb-0 h2" href="#">Professional Dashboard</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent" style="display: flex;justify-content:space-between;margin-right:100px;margin-left:200px">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="{{url_for('proff_dash')}}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{url_for('proff_search')}}">Search</a>
+            </li>
+           
+            <div style="margin-right: 0px;">
+              <li class="nav-item">
+                <a class="nav-link" href="{{url_for('proff_prof')}}">Profile</a>
+              </li>
+            </div>
+            
+                      </ul>
+                      
+          <form class="form-inline my-2 my-lg-0">
+            <div style="display: flex;">
+           
+            
+            <button class="btn btn-outline-success my-2 my-sm-0" type="submit"><a href="{{url_for('proff_logout')}}">Logout</a></button>
+        </div>
+          </form>
+        </div>
+    
+      </nav>
+      <div class="container">
+    
+      <h4 class="text-muted" style="margin-top:30px">Today Services</h4>
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="background-color: rgb(189, 177, 149);">ID</th>
+            <th style="background-color: rgb(189, 177, 149);">Customer Name</th>
+            <th style="background-color: rgb(189, 177, 149);">Contact No.</th>
+            <th style="background-color: rgb(189, 177, 149);">Location</th>
+            <th style="background-color: rgb(189, 177, 149);">Action</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          {% for today_service in today_services %}
+              <tr>
+                  <td>{{ today_service['request_id'] }}</td>
+                  <td>{{ today_service['customer_name'] }}</td>
+                  <td>{{ today_service['customer_phone'] }}</td>
+                  <td>{{ today_service['customer_address'] }}</td>
+                  <td>
+                      {% if today_service.get('status') == 'Approved' %}
+                          <span class="badge bg-success">Approved</span>
+                      {% else %}
+                          <div class="btn-group" role="group">
+                              <a href="{{ url_for('approve_rqst', professional_id=professional.user_id, customer_id=today_service['request_id']) }}" 
+                                 class="btn btn-success btn-sm">Accept</a>
+                              <a href="{{ url_for('reject_rqst', professional_id=professional.user_id, customer_id=today_service['request_id']) }}" 
+                                 class="btn btn-danger btn-sm">Reject</a>
+                          </div>
+                      {% endif %}
+                  </td>
+              </tr>
+          {% endfor %}
+      </tbody>
+</table><br><br>
+      <h4 class="text-muted" style="margin-top:30px">Closed Services</h4>
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="background-color: rgb(189, 177, 149);">ID</th>
+            <th style="background-color: rgb(189, 177, 149);">Customer Name</th>
+            <th style="background-color: rgb(189, 177, 149);">Contact No.</th>
+            <th style="background-color: rgb(189, 177, 149);">Location</th>
+            <th style="background-color: rgb(189, 177, 149);">Date of Request</th>
+            <th style="background-color: rgb(189, 177, 149);">Date of Completion</th>
+            <th style="background-color: rgb(189, 177, 149);">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rqst in all_closed_services_details %}
+          <tr>
+            <td>{{rqst['request_id']}} </td>
+            <td>{{rqst['customer_name']}} </td>
+            <td>{{rqst['customer_phone']}} </td>
+            <td>{{rqst['customer_address']}}</td>
+          <td>{{rqst['created_at']|default(none)|string}}</td>
+          <td>{{rqst['completed_at']|default(none)|string}}</td>
+          <td>{{rqst['rating']}}</td>
+            
+            
+          </tr>
+          
+          {% endfor %}
+        </tbody>
+      </div>
+</body>
+</html>

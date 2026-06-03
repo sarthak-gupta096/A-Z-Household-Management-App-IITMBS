@@ -1,0 +1,35 @@
+body {
+  background-color: rgb(208, 199, 189);
+  background-image: url("/static/augustine-wong-oebTM5wHTfw-unsplash.jpg");
+  background-size: cover;
+}
+.dropdown-container {
+  width: 200px;
+  margin: 20px;
+  font-family: Arial, sans-serif;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+select:hover {
+  border-color: #888;
+}
+
+select:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+.result {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+}
